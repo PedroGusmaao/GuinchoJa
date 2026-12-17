@@ -219,14 +219,18 @@
         atualizarMensagemBusca(inicioBusca);
       }, 5000);
 
+      let jaMostrouAceita = false;
+
       const timer = setInterval(async () => {
         const { data: statusAtual } = await db
           .rpc('status_chamada', { p_id: id, p_codigo: codigo });
 
         if (statusAtual === 'aceita') {
-          clearInterval(timer);
           clearInterval(timerMensagem);
-          mostrarTela('🎉', 'Motorista a caminho!', 'Um motorista aceitou seu pedido e já está indo até você.');
+          if (!jaMostrouAceita) {
+            jaMostrouAceita = true;
+            mostrarTela('🎉', 'Motorista a caminho!', 'Um motorista aceitou seu pedido e já está indo até você.');
+          }
         } else if (statusAtual === 'concluida') {
           clearInterval(timer);
           clearInterval(timerMensagem);
