@@ -227,6 +227,10 @@
           clearInterval(timer);
           clearInterval(timerMensagem);
           mostrarTela('🎉', 'Motorista a caminho!', 'Um motorista aceitou seu pedido e já está indo até você.');
+        } else if (statusAtual === 'concluida') {
+          clearInterval(timer);
+          clearInterval(timerMensagem);
+          mostrarTela('✅', 'Reboque finalizado!', 'Seu veículo foi entregue. Obrigado por usar o GuinchoJá!');
         }
       }, 3000);
     }
